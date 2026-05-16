@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no"
+    />
+
+    <meta name="title" content="Discover your next property" />
+    <meta
+      name="description"
+      content="Navigate in an intuitive way, and see all the details of the project."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Discover your next property" />
+    <meta
+      property="og:description"
+      content="Navigate in an intuitive way, and see all the details of the project."
+    />
+    <meta property="og:url" content="/" />
+
+    <script type="text/javascript">
+      ;(() => {
+        const projectHost = 'www.nice-delta.com'
+        const projectPrefix = `/data/Project/${projectHost}/`
+        const projectMatcher = /\/data\/Project\/[^/]+\//g
+
+        const rewriteUrl = (input) => {
+          if (typeof input !== 'string') return input
+          return input.replace(projectMatcher, projectPrefix)
+        }
+
+        const originalFetch = window.fetch?.bind(window)
+        if (originalFetch) {
+          window.fetch = (input, init) => {
+            if (typeof input === 'string') return originalFetch(rewriteUrl(input), init)
+            if (input instanceof Request) return originalFetch(new Request(rewriteUrl(input.url), input), init)
+            return originalFetch(input, init)
+          }
+        }
+
+        const originalOpen = XMLHttpRequest.prototype.open
+        XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+          return originalOpen.call(this, method, rewriteUrl(url), ...rest)
+        }
+
+        function setFavicon(faviconUrl) {
+          const link = document.createElement('link')
+          link.type = 'image/png'
+          link.rel = 'icon'
+          link.sizes = '192x192'
+          link.href = faviconUrl
+          document.getElementsByTagName('head')[0].appendChild(link)
+        }
+
+        function setAppleTouchIcon(faviconUrl) {
+          const link = document.createElement('link')
+          link.rel = 'apple-touch-icon'
+          link.href = faviconUrl
+          document.getElementsByTagName('head')[0].appendChild(link)
+        }
+
+        const faviconUrl = `${projectPrefix}favicon.png`
+        setFavicon(faviconUrl)
+        setAppleTouchIcon(faviconUrl)
+      })()
+    </script>
+    <script type="module" crossorigin src="assets/index-RnkzLHSE.js"></script>
+    <link rel="stylesheet" crossorigin href="assets/index-ZJcM8Iap.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
